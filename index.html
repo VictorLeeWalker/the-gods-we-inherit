@@ -7,6 +7,7 @@
 <title>The Gods We Inherit — Victor Lee Walker</title>
 
 <style>
+
 :root {
   color-scheme: light;
   --ink: #24211f;
@@ -138,7 +139,8 @@ h2 {
 
 .change:focus-visible,
 .toolbar button:focus-visible,
-.primary:focus-visible {
+.primary:focus-visible,
+a:focus-visible {
   outline: 3px solid #9a7551;
   outline-offset: 4px;
 }
@@ -156,19 +158,81 @@ h2 {
 }
 
 .hidden {
-  display: none!important;
+  display: none !important;
 }
 
-@media(prefers-reduced-motion:reduce) {
+.about-page {
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.about-page h1 {
+  font-size: clamp(34px,6vw,52px);
+  margin-bottom: 30px;
+}
+
+.about-page h3 {
+  font-size: 27px;
+  line-height: 1.3;
+  font-weight: normal;
+  margin: 38px 0 14px;
+}
+
+.about-page p {
+  margin: 0 0 20px;
+}
+
+.author-photo {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  margin: 30px auto 12px;
+}
+
+.photo-caption {
+  text-align: center;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.about-page a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.about-page a:hover {
+  color: var(--ink);
+}
+
+.page-navigation {
+  margin-top: 38px;
+  padding-top: 25px;
+  border-top: 1px solid #d8d0c6;
+}
+
+.author-website {
+  margin-top: 30px;
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
   * {
-    scroll-behavior: auto!important;
+    scroll-behavior: auto !important;
   }
 }
+
 </style>
 </head>
 
 <body>
 <main>
+
+<!-- LANDING PAGE -->
 
 <section id="landing" class="landing">
 
@@ -178,9 +242,11 @@ h2 {
 
 <p class="byline">by Victor Lee Walker</p>
 
-<img src="landing.jpeg"
-alt="Two men stand in a church, one by the open doorway and the other facing an amber-lit arch."
-style="display:block;width:100%;height:auto;margin:1rem 0;">
+<img
+  src="landing.jpeg"
+  alt="Two men stand in a church, one by the open doorway and the other facing an amber-lit arch."
+  style="display:block;width:100%;height:auto;margin:1rem 0;"
+>
 
 <p class="intro">
 Inspired by Kaveh Akbar’s novel <em>Martyr!</em>, <em>The Gods We Inherit</em> explores the relationship between religious inheritance, identity, suffering, and the search for meaning. The poem considers what it means to inherit beliefs we did not choose and the struggle to reconcile those beliefs with our understanding of ourselves.
@@ -191,32 +257,54 @@ This interactive adaptation invites readers to participate in the creation of me
 </p>
 
 <p class="intro">
-There is no single path through this poetic experience. With 15 independent interactive selections, each offering four possible choices, <em>The Gods We Inherit</em> contains 1,073,741,824 unique variations. This figure is calculated using the fundamental counting principle (4<sup>15</sup>) and can be verified using any scientific calculator. If a reader were to experience one variation every minute, without stopping, it would take approximately 2,041 years to read every possible version. Each choice creates new possibilities for reading, questioning, and discovering meaning, transforming a single poem into more than a billion possible poetic experiences.
+There is no single path through this poetic experience. With 15 independent interactive selections, each offering four possible choices, <em>The Gods We Inherit</em> contains 1,073,741,824 unique variations. This figure is calculated using the fundamental counting principle (4<sup>15</sup>) and can be verified using any scientific calculator. If a reader were to experience one variation every minute, without stopping, it would take approximately 2,041 years to read every possible version. Each selection invites readers to participate in the creation of meaning, transforming a single poem into more than a billion possible poetic experiences.
 </p>
 
 <p class="intro">
-<strong>Click “Begin Reading” to enter the poem. As you read, click or tap the underlined words to explore alternative selections and discover how your choices transform the poem.</strong>
+<strong>
+Click “Begin Reading” to enter the poem. As you read, click or tap the underlined words to explore alternative selections and discover how your choices transform the poem.
+</strong>
 </p>
 
-<button class="primary" id="begin">Begin Reading</button>
+<button class="primary" id="begin">
+Begin Reading
+</button>
 
 </section>
 
+
+<!-- INTERACTIVE POEM -->
+
 <section id="reading" class="hidden" aria-label="Interactive poem">
 
-<h2>The Gods We <button class="change" data-cycle="Inherit|Question|Reject|Create">Inherit</button></h2>
+<h2>
+The Gods We <button class="change" data-cycle="Inherit|Question|Reject|Create">Inherit</button>
+</h2>
 
-<p class="poem-subtitle">After <em>Martyr!</em> by Kaveh Akbar</p>
+<p class="poem-subtitle">
+After <em>Martyr!</em> by Kaveh Akbar
+</p>
 
-<p class="poem-subtitle" style="margin-top:-.9em">by Victor Lee Walker</p>
+<p class="poem-subtitle" style="margin-top:-.9em">
+by Victor Lee Walker
+</p>
 
 <div class="toolbar">
 
-<button id="sound" aria-pressed="true">Music: on</button>
+<button id="sound" aria-pressed="true">
+Music: on
+</button>
 
 <label for="volume">Volume</label>
 
-<input id="volume" type="range" min="0" max="100" value="24" aria-label="Music volume">
+<input
+  id="volume"
+  type="range"
+  min="0"
+  max="100"
+  value="24"
+  aria-label="Music volume"
+>
 
 <button id="restart">Start over</button>
 
@@ -226,9 +314,11 @@ There is no single path through this poetic experience. With 15 independent inte
 Click or tap any underlined word to change it. The sacred text also changes the song title, scripture, and music. Music can be paused at any time.
 </p>
 
-<img src="poem.jpeg"
-alt="A pot of hibiscus tea, two cups, cornbread, a sugar bowl, and a spoon on a sunlit table."
-style="display:block;width:100%;height:auto;margin:1rem 0 1.5rem;">
+<img
+  src="poem.jpeg"
+  alt="A pot of hibiscus tea, two cups, cornbread, a sugar bowl, and a spoon on a sunlit table."
+  style="display:block;width:100%;height:auto;margin:1rem 0 1.5rem;"
+>
 
 <div class="poem">
 
@@ -437,42 +527,176 @@ Or is all of it <button class="change" data-cycle="fiction|inheritance|salvation
 An interactive poem by Victor Lee Walker. Scripture alternatives are poetic paraphrases, not verbatim translations. The Gita selection addresses desire, anger, and greed rather than homosexuality.
 </p>
 
+<div class="page-navigation">
+
+<button class="primary" id="open-about">
+About the Author &amp; the Poem
+</button>
+
+</div>
+
+</section>
+
+
+<!-- BEHIND THE POEM PAGE -->
+
+<section id="about" class="about-page hidden" aria-label="Behind the Poem">
+
+<p class="eyebrow">The Gods We Inherit</p>
+
+<h1 tabindex="-1" id="about-heading">
+Behind the Poem: Creating an Audience
+</h1>
+
+<p>
+<em>The Gods We Inherit</em> originated as a midterm assignment for ENG 784: Readings in Composition and Rhetoric (Reading Ecologies), taught by Professor Jessica Yood at Lehman College during the Fall 2026 semester. Inspired by Victor’s reading of Kaveh Akbar’s novel <em>Martyr!</em>, the poem has since evolved into an interactive hypermedia experience for his final project.
+</p>
+
+<p>
+Victor was introduced to the creative possibilities of interactive hypermedia literature when Professor Maeve Adams, also of Lehman College, visited his class and presented <em><a href="https://goingdownswinging.org.au/archives/how-to-haunt/" target="_blank" rel="noopener noreferrer">How to Haunt</a></em>, an interactive poem written by Rae White. Her presentation inspired him to reimagine his original poem as an interactive literary experience in which readers could influence its language and participate in the construction of meaning.
+</p>
+
+<h3>About the Poet</h3>
+
+<img
+  src="Victor1.jpg"
+  alt="Portrait of poet Victor Lee Walker"
+  class="author-photo"
+>
+
+<div class="photo-caption">
+Victor Lee Walker
+</div>
+
+<p>
+Victor Lee Walker is a Black, queer, and disabled poet, writer, and community advocate. Born and raised in Detroit, Michigan, he currently resides in the Bronx, New York. He holds a BA in Africana Studies from Lehman College, where he is pursuing an MA in English with a concentration in Creative Writing (Poetry).
+</p>
+
+<p>
+As a stroke survivor living with end-stage kidney disease, Victor undergoes hemodialysis while awaiting a kidney transplant. He explores this experience and the intersection of race, healthcare, and mortality in his article, “<a href="https://michiganchronicle.com/a-ritual-of-borrowed-time-what-it-means-to-wait-for-a-kidney-while-black-in-america/" target="_blank" rel="noopener noreferrer">A Ritual of Borrowed Time: What It Means to Wait for a Kidney While Black in America</a>,” published in the <em>Michigan Chronicle</em> in 2025.
+</p>
+
+<p>
+His identities and lived experiences inform his creative work, particularly his exploration of ancestry, religion, and liberation.
+</p>
+
+<h3>Creating an Audience</h3>
+
+<p>
+In his essay <em>The Writer’s Audience Is Always a Fiction</em>, Walter J. Ong examines how writers construct imagined audiences and how readers assume roles within the worlds writers create.
+</p>
+
+<p>
+Drawing upon Ong’s theory, Victor imagined Cyrus Shams, the 27-year-old protagonist of <em>Martyr!</em>, as the intended audience for his original poem. Despite differences in age, culture, and religious traditions, Victor recognized aspects of himself in Cyrus. Both are queer poets who have wrestled with inherited beliefs, identity, suffering, and the search for meaning. Both also journeyed to New York City in search of answers to questions surrounding the complexities of their lives.
+</p>
+
+<p>
+At 51, Victor approaches these questions from a different stage of life. His experiences with bullying, religious condemnation, questioning inherited beliefs, illness, and confronting his own mortality inform his poetic response to Cyrus.
+</p>
+
+<p>
+Rather than offering definitive answers, <em>The Gods We Inherit</em> establishes a conversation between two poets whose lives, though different, intersect through shared existential questions.
+</p>
+
+<h3>Reading as Discovery</h3>
+
+<p>
+Ann E. Berthoff’s understanding of composition as a process of discovery provides another theoretical foundation for the interactive adaptation of the poem. Her work emphasizes the relationship between language, interpretation, and the formation of meaning.
+</p>
+
+<p>
+Although Victor is relatively new to the field of rhetorical studies, his engagement with composition and rhetorical theory has introduced him to new ways of adding layers of meaning and complexity to his writing process and creative expression. These theoretical encounters have expanded his understanding of poetry beyond the act of writing, encouraging him to consider the relationships among language, audience, interpretation, and discovery.
+</p>
+
+<p>
+While Victor initially engaged in this process through writing the poem, the interactive adaptation extends that opportunity to the reader. By selecting alternative words, readers participate in discovering meanings that may not have been anticipated during the original act of composition.
+</p>
+
+<p>
+The reader becomes both an audience member and an active participant in the poetic process.
+</p>
+
+<h3>A Conversation in Three Voices</h3>
+
+<p>
+What began as an imagined conversation between Victor and Cyrus becomes a three-way conversation that includes the reader.
+</p>
+
+<p>
+Through more than a billion possible variations, readers bring their own experiences, identities, beliefs, and uncertainties into the poem. Each selection offers an opportunity to reconsider not only the meaning of the text but also the beliefs and assumptions readers themselves have inherited.
+</p>
+
+<p>
+In this way, <em>The Gods We Inherit</em> brings Ong’s concept of the constructed audience into conversation with Berthoff’s understanding of discovery, transforming the poem into a space for collaborative meaning-making.
+</p>
+
+<p>
+The poem does not seek to provide a definitive answer. Instead, it invites readers to consider what they have inherited, what they might reject, and what they have the freedom to create.
+</p>
+
+<div class="page-navigation">
+
+<p class="author-website">
+<a href="https://www.victorleewalker.com" target="_blank" rel="noopener noreferrer">
+Learn more about Victor Lee Walker
+</a>
+</p>
+
+<button class="primary" id="return-to-poem">
+Return to the Poem
+</button>
+
+</div>
+
 </section>
 
 </main>
 
+
+<!-- AUDIO ELEMENTS -->
+
 <audio id="audio-a" preload="none" loop></audio>
 <audio id="audio-b" preload="none" loop></audio>
 
+
+<!-- INTERACTIVE JAVASCRIPT -->
+
 <script>
+
 (() => {
+
 'use strict';
 
 const options = [
-  {
-    book: 'Bible',
-    song: 'His Eye Is on the Sparrow',
-    src: 'https://raw.githubusercontent.com/VictorLeeWalker/the-gods-we-inherit/main/bible.mp3',
-    scripture: 'Turn to Leviticus 18:22.<br>Thou shalt not lie<br>with mankind,<br>as with womankind.'
-  },
-  {
-    book: 'Quran',
-    song: "Tala’ al-Badru ‘Alayna",
-    src: 'https://raw.githubusercontent.com/VictorLeeWalker/the-gods-we-inherit/main/quran.mp3',
-    scripture: "Turn to Al-A'raf 7:81.<br>You approach men with desire<br>instead of women,<br>and are called transgressors."
-  },
-  {
-    book: 'Torah',
-    song: 'Hatikvah',
-    src: 'https://raw.githubusercontent.com/VictorLeeWalker/the-gods-we-inherit/main/torah.mp3',
-    scripture: 'Turn to Leviticus 20:13.<br>If a man lies with a man<br>as with a woman,<br>both are condemned.'
-  },
-  {
-    book: 'Gita',
-    song: 'Raghupati Raghava Raja Ram',
-    src: 'https://raw.githubusercontent.com/VictorLeeWalker/the-gods-we-inherit/main/gita.mp3',
-    scripture: 'Turn to Bhagavad Gita 16:21.<br>Desire, anger, and greed<br>are called three gates<br>leading toward destruction.'
-  }
+
+{
+  book: 'Bible',
+  song: 'His Eye Is on the Sparrow',
+  src: 'https://raw.githubusercontent.com/VictorLeeWalker/the-gods-we-inherit/main/bible.mp3',
+  scripture: 'Turn to Leviticus 18:22.<br>Thou shalt not lie<br>with mankind,<br>as with womankind.'
+},
+
+{
+  book: 'Quran',
+  song: "Tala’ al-Badru ‘Alayna",
+  src: 'https://raw.githubusercontent.com/VictorLeeWalker/the-gods-we-inherit/main/quran.mp3',
+  scripture: "Turn to Al-A'raf 7:81.<br>You approach men with desire<br>instead of women,<br>and are called transgressors."
+},
+
+{
+  book: 'Torah',
+  song: 'Hatikvah',
+  src: 'https://raw.githubusercontent.com/VictorLeeWalker/the-gods-we-inherit/main/torah.mp3',
+  scripture: 'Turn to Leviticus 20:13.<br>If a man lies with a man<br>as with a woman,<br>both are condemned.'
+},
+
+{
+  book: 'Gita',
+  song: 'Raghupati Raghava Raja Ram',
+  src: 'https://raw.githubusercontent.com/VictorLeeWalker/the-gods-we-inherit/main/gita.mp3',
+  scripture: 'Turn to Bhagavad Gita 16:21.<br>Desire, anger, and greed<br>are called three gates<br>leading toward destruction.'
+}
+
 ];
 
 let religion = 0;
@@ -480,6 +704,8 @@ let enabled = true;
 let started = false;
 let active = 0;
 let fadeToken = 0;
+let readingPosition = 0;
+let aboutOpen = false;
 
 const audios = [
   document.getElementById('audio-a'),
@@ -489,20 +715,32 @@ const audios = [
 const sound = document.getElementById('sound');
 const volume = document.getElementById('volume');
 
+const landing = document.getElementById('landing');
+const reading = document.getElementById('reading');
+const about = document.getElementById('about');
+
 const targetVolume = () => Number(volume.value) / 100;
 
+
 function refresh() {
+
   const o = options[religion];
 
   document.getElementById('religion').textContent = o.book;
+
   document.getElementById('song-title').textContent = o.song + ',';
+
   document.getElementById('scripture').innerHTML = o.scripture;
+
 }
 
+
 function playSelected() {
-  if (!started || !enabled) return;
+
+  if (!started || !enabled || aboutOpen) return;
 
   fadeToken++;
+
   const token = fadeToken;
 
   const next = 1 - active;
@@ -517,15 +755,22 @@ function playSelected() {
   const promise = fresh.play();
 
   if (promise && promise.catch) {
+
     promise.catch(() => {
-      sound.textContent = 'Tap to enable music';
+
+      if (token === fadeToken && enabled && !aboutOpen) {
+        sound.textContent = 'Tap to enable music';
+      }
+
     });
+
   }
 
   let frame = 0;
   const total = 28;
 
   function fade() {
+
     if (token !== fadeToken) return;
 
     frame++;
@@ -533,55 +778,153 @@ function playSelected() {
     const ratio = Math.min(frame / total, 1);
 
     fresh.volume = Math.min(1, targetVolume() * ratio);
+
     old.volume = Math.min(1, targetVolume() * (1 - ratio));
 
     if (ratio < 1) {
+
       requestAnimationFrame(fade);
+
     } else {
+
       old.pause();
       old.removeAttribute('src');
       old.load();
+
     }
+
   }
 
   requestAnimationFrame(fade);
 
   active = next;
+
 }
+
 
 function startMusic() {
-  if (!enabled) return;
+
+  if (!enabled || aboutOpen) return;
 
   started = true;
+
   playSelected();
+
 }
 
+
+function pauseMusic() {
+
+  fadeToken++;
+
+  audios.forEach(audio => audio.pause());
+
+}
+
+
+function resumeMusic() {
+
+  if (!enabled || !started || aboutOpen) return;
+
+  const current = audios[active];
+  const other = audios[1 - active];
+
+  other.pause();
+  other.removeAttribute('src');
+  other.load();
+
+  if (current.getAttribute('src') !== options[religion].src) {
+
+    playSelected();
+
+    return;
+
+  }
+
+  current.volume = targetVolume();
+
+  const promise = current.play();
+
+  if (promise && promise.catch) {
+
+    promise.catch(() => {
+
+      if (enabled && !aboutOpen) {
+        sound.textContent = 'Tap to enable music';
+      }
+
+    });
+
+  }
+
+}
+
+
+// WORD SELECTIONS
+
 document.querySelectorAll('[data-cycle]').forEach(el => {
+
   const words = el.dataset.cycle.split('|');
+
   let n = 0;
 
   el.addEventListener('click', () => {
+
     n = (n + 1) % words.length;
+
     el.textContent = words[n];
+
   });
+
 });
+
+
+// RELIGIOUS TEXT, SCRIPTURE, AND MUSIC
 
 document.getElementById('religion').addEventListener('click', () => {
+
   religion = (religion + 1) % options.length;
+
   refresh();
+
   playSelected();
+
 });
 
+
+// BEGIN READING
+
 document.getElementById('begin').addEventListener('click', () => {
-  document.getElementById('landing').classList.add('hidden');
-  document.getElementById('reading').classList.remove('hidden');
+
+  landing.classList.add('hidden');
+
+  reading.classList.remove('hidden');
 
   window.scrollTo(0, 0);
 
   startMusic();
+
 });
 
+
+// MUSIC CONTROL
+
 sound.addEventListener('click', () => {
+
+  if (sound.textContent === 'Tap to enable music') {
+
+    enabled = true;
+
+    sound.textContent = 'Music: on';
+
+    sound.setAttribute('aria-pressed', 'true');
+
+    startMusic();
+
+    return;
+
+  }
+
   enabled = !enabled;
 
   sound.textContent = enabled ? 'Music: on' : 'Music: off';
@@ -589,24 +932,86 @@ sound.addEventListener('click', () => {
   sound.setAttribute('aria-pressed', String(enabled));
 
   if (enabled) {
+
     startMusic();
+
   } else {
-    fadeToken++;
-    audios.forEach(a => a.pause());
+
+    pauseMusic();
+
   }
+
 });
+
+
+// VOLUME CONTROL
 
 volume.addEventListener('input', () => {
+
   audios[active].volume = targetVolume();
+
 });
 
+
+// START OVER
+
 document.getElementById('restart').addEventListener('click', () => {
+
   location.reload();
+
 });
+
+
+// OPEN BEHIND THE POEM PAGE
+
+document.getElementById('open-about').addEventListener('click', () => {
+
+  readingPosition = window.scrollY;
+
+  aboutOpen = true;
+
+  pauseMusic();
+
+  reading.classList.add('hidden');
+
+  about.classList.remove('hidden');
+
+  window.scrollTo(0, 0);
+
+  document.getElementById('about-heading').focus({
+    preventScroll: true
+  });
+
+});
+
+
+// RETURN TO THE POEM WITHOUT RESETTING SELECTIONS
+
+document.getElementById('return-to-poem').addEventListener('click', () => {
+
+  about.classList.add('hidden');
+
+  reading.classList.remove('hidden');
+
+  aboutOpen = false;
+
+  document.getElementById('open-about').focus({
+    preventScroll: true
+  });
+
+  window.scrollTo(0, readingPosition);
+
+  resumeMusic();
+
+});
+
+
+// INITIALIZE
 
 refresh();
 
 })();
+
 </script>
 
 </body>
