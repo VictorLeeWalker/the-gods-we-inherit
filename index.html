@@ -33,6 +33,45 @@ main {
   padding: clamp(22px,5vw,60px) 25px 100px;
 }
 
+/* TOP NAVIGATION */
+
+.top-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 0 0 22px;
+  margin-bottom: 35px;
+  border-bottom: 1px solid #d8d0c6;
+}
+
+.top-navigation button {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 7px 0;
+  color: var(--muted);
+  font: 14px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.top-navigation button:hover {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.top-navigation button.active {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+
+.top-navigation button:focus-visible {
+  outline: 3px solid #9a7551;
+  outline-offset: 4px;
+}
+
 .landing {
   min-height: 75vh;
   display: flex;
@@ -235,10 +274,25 @@ a:focus-visible {
   font-style: italic;
 }
 
+@media (max-width: 480px) {
+
+  .top-navigation {
+    gap: 8px 16px;
+    margin-bottom: 25px;
+  }
+
+  .top-navigation button {
+    font-size: 12px;
+  }
+
+}
+
 @media (prefers-reduced-motion: reduce) {
+
   * {
     scroll-behavior: auto !important;
   }
+
 }
 
 </style>
@@ -246,6 +300,37 @@ a:focus-visible {
 
 <body>
 <main>
+
+
+<!-- TOP NAVIGATION -->
+
+<nav class="top-navigation" aria-label="Project navigation">
+
+<button
+  id="nav-landing"
+  data-page="landing"
+  class="active"
+  aria-current="page"
+>
+Introduction
+</button>
+
+<button
+  id="nav-reading"
+  data-page="reading"
+>
+Interactive Poem
+</button>
+
+<button
+  id="nav-about"
+  data-page="about"
+>
+Behind the Project
+</button>
+
+</nav>
+
 
 <!-- LANDING PAGE -->
 
@@ -294,7 +379,7 @@ There is no single path through this poetic experience. With 15 independent inte
 </p>
 
 <p class="intro">
-Readers are encouraged to explore all three parts to gain a fuller understanding of the project and the relationship between reading, writing, and discovery.
+Readers are encouraged to explore all three parts to gain a fuller understanding of the project and the relationship between reading, writing, and discovery. The navigation menu at the top of each page allows readers to move freely between the three parts.
 </p>
 
 <p class="intro">
@@ -821,7 +906,7 @@ let started = false;
 let active = 0;
 let fadeToken = 0;
 let readingPosition = 0;
-let aboutOpen = false;
+let currentPage = 'landing';
 
 const audios = [
   document.getElementById('audio-a'),
@@ -835,8 +920,20 @@ const landing = document.getElementById('landing');
 const reading = document.getElementById('reading');
 const about = document.getElementById('about');
 
+const pages = {
+  landing: landing,
+  reading: reading,
+  about: about
+};
+
+const navButtons = document.querySelectorAll(
+  '.top-navigation button'
+);
+
 const targetVolume = () => Number(volume.value) / 100;
 
+
+// UPDATE RELIGIOUS TEXT, SONG, AND SCRIPTURE
 
 function refresh() {
 
@@ -851,9 +948,11 @@ function refresh() {
 }
 
 
+// PLAY SELECTED MUSIC
+
 function playSelected() {
 
-  if (!started || !enabled || aboutOpen) return;
+  if (!started || !enabled || currentPage !== 'reading') return;
 
   fadeToken++;
 
@@ -874,7 +973,11 @@ function playSelected() {
 
     promise.catch(() => {
 
-      if (token === fadeToken && enabled && !aboutOpen) {
+      if (
+        token === fadeToken &&
+        enabled &&
+        currentPage === 'reading'
+      ) {
         sound.textContent = 'Tap to enable music';
       }
 
@@ -918,9 +1021,11 @@ function playSelected() {
 }
 
 
+// START MUSIC
+
 function startMusic() {
 
-  if (!enabled || aboutOpen) return;
+  if (!enabled || currentPage !== 'reading') return;
 
   started = true;
 
@@ -928,6 +1033,8 @@ function startMusic() {
 
 }
 
+
+// PAUSE MUSIC
 
 function pauseMusic() {
 
@@ -938,9 +1045,19 @@ function pauseMusic() {
 }
 
 
+// RESUME MUSIC
+
 function resumeMusic() {
 
-  if (!enabled || !started || aboutOpen) return;
+  if (!enabled || currentPage !== 'reading') return;
+
+  if (!started) {
+
+    startMusic();
+
+    return;
+
+  }
 
   const current = audios[active];
   const other = audios[1 - active];
@@ -965,7 +1082,7 @@ function resumeMusic() {
 
     promise.catch(() => {
 
-      if (enabled && !aboutOpen) {
+      if (enabled && currentPage === 'reading') {
         sound.textContent = 'Tap to enable music';
       }
 
@@ -974,6 +1091,114 @@ function resumeMusic() {
   }
 
 }
+
+
+// PAGE NAVIGATION
+
+function showPage(page, restoreReadingPosition = false) {
+
+  if (!pages[page]) return;
+
+  if (page === currentPage) {
+
+    window.scrollTo(0, 0);
+
+    return;
+
+  }
+
+  if (currentPage === 'reading') {
+
+    readingPosition = window.scrollY;
+
+    pauseMusic();
+
+  }
+
+  Object.values(pages).forEach(section => {
+
+    section.classList.add('hidden');
+
+  });
+
+  pages[page].classList.remove('hidden');
+
+  currentPage = page;
+
+  navButtons.forEach(button => {
+
+    const isActive = button.dataset.page === page;
+
+    button.classList.toggle('active', isActive);
+
+    if (isActive) {
+
+      button.setAttribute('aria-current', 'page');
+
+    } else {
+
+      button.removeAttribute('aria-current');
+
+    }
+
+  });
+
+  if (page === 'reading') {
+
+    if (restoreReadingPosition) {
+
+      document.getElementById('open-about').focus({
+        preventScroll: true
+      });
+
+      window.scrollTo(0, readingPosition);
+
+    } else {
+
+      document.getElementById('nav-reading').focus({
+        preventScroll: true
+      });
+
+      window.scrollTo(0, 0);
+
+    }
+
+    resumeMusic();
+
+  } else {
+
+    window.scrollTo(0, 0);
+
+    if (page === 'about') {
+
+      document.getElementById('about-heading').focus({
+        preventScroll: true
+      });
+
+    } else {
+
+      document.getElementById('nav-landing').focus({
+        preventScroll: true
+      });
+
+    }
+
+  }
+
+}
+
+
+// TOP NAVIGATION BUTTONS
+
+navButtons.forEach(button => {
+
+  button.addEventListener('click', () => {
+
+    showPage(button.dataset.page);
+
+  });
+
+});
 
 
 // WORD SELECTIONS
@@ -1012,13 +1237,7 @@ document.getElementById('religion').addEventListener('click', () => {
 
 document.getElementById('begin').addEventListener('click', () => {
 
-  landing.classList.add('hidden');
-
-  reading.classList.remove('hidden');
-
-  window.scrollTo(0, 0);
-
-  startMusic();
+  showPage('reading');
 
 });
 
@@ -1082,21 +1301,7 @@ document.getElementById('restart').addEventListener('click', () => {
 
 document.getElementById('open-about').addEventListener('click', () => {
 
-  readingPosition = window.scrollY;
-
-  aboutOpen = true;
-
-  pauseMusic();
-
-  reading.classList.add('hidden');
-
-  about.classList.remove('hidden');
-
-  window.scrollTo(0, 0);
-
-  document.getElementById('about-heading').focus({
-    preventScroll: true
-  });
+  showPage('about');
 
 });
 
@@ -1105,19 +1310,7 @@ document.getElementById('open-about').addEventListener('click', () => {
 
 document.getElementById('return-to-poem').addEventListener('click', () => {
 
-  about.classList.add('hidden');
-
-  reading.classList.remove('hidden');
-
-  aboutOpen = false;
-
-  document.getElementById('open-about').focus({
-    preventScroll: true
-  });
-
-  window.scrollTo(0, readingPosition);
-
-  resumeMusic();
+  showPage('reading', true);
 
 });
 
