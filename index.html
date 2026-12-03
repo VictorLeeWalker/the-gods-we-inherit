@@ -6,6 +6,7 @@
 <title>The Gods We Inherit — Victor Lee Walker</title>
 
 <style>
+
 :root {
   color-scheme: light;
   --ink: #24211f;
@@ -234,22 +235,6 @@ a:focus-visible {
   margin: 0;
 }
 
-.author-photo {
-  display: block;
-  width: 100%;
-  max-width: 350px;
-  height: auto;
-  margin: 30px auto 12px;
-}
-
-.photo-caption {
-  text-align: center;
-  font-style: italic;
-  color: var(--muted);
-  font-size: 16px;
-  margin-bottom: 30px;
-}
-
 .about-page a {
   color: var(--accent);
   text-decoration: underline;
@@ -332,6 +317,7 @@ a:focus-visible {
 }
 
 @media (max-width: 480px) {
+
   .top-navigation {
     gap: 8px 16px;
     margin-bottom: 25px;
@@ -340,12 +326,15 @@ a:focus-visible {
   .top-navigation button {
     font-size: 12px;
   }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   * {
     scroll-behavior: auto !important;
   }
+
 }
 
 </style>
@@ -382,6 +371,7 @@ Behind the Project
 </button>
 
 </nav>
+
 
 <!-- LANDING PAGE -->
 
@@ -453,6 +443,7 @@ Begin Reading
 </button>
 
 </section>
+
 
 <!-- INTERACTIVE POEM -->
 
@@ -732,6 +723,7 @@ Behind the Project: Creating an Audience
 
 </section>
 
+
 <!-- BEHIND THE PROJECT PAGE -->
 
 <section id="about" class="about-page hidden" aria-label="Behind the Project">
@@ -766,6 +758,7 @@ Free to use under the
 I was introduced to the creative possibilities of interactive hypermedia literature when Professor Maeve Adams, also of Lehman College, visited my class and presented <em><a href="https://goingdownswinging.org.au/archives/how-to-haunt/" target="_blank" rel="noopener noreferrer">How to Haunt</a></em>, an interactive poem written by Rae White. Her presentation inspired me to explore the possibilities of an interactive literary experience in which readers could influence its language and participate in the construction of meaning.
 </p>
 
+
 <!-- FROM TWINE TO HYPERMEDIA -->
 
 <h3>From Twine to Hypermedia</h3>
@@ -798,6 +791,7 @@ The development of this project became an experience of discovery in itself. Wha
 This progression also reinforces Ann E. Berthoff’s understanding of composition as a process of discovery. I discovered new creative possibilities while developing the project itself. Rather than beginning with a complete vision of what the finished project would become, I discovered its possibilities through the process of creating it.
 </p>
 
+
 <!-- CREATING AN AUDIENCE -->
 
 <h3>Creating an Audience</h3>
@@ -817,6 +811,7 @@ At 51, I approach these questions from a different stage of life. My experiences
 <p>
 Rather than offering definitive answers, <em>The Gods We Inherit</em> establishes a conversation between two poets whose lives, though different, intersect through shared existential questions.
 </p>
+
 
 <!-- READING AS DISCOVERY -->
 
@@ -868,6 +863,7 @@ While I initially engaged in this process through reading and writing, the inter
 The reader becomes both an audience member and an active participant in the poetic process.
 </p>
 
+
 <!-- A CONVERSATION IN THREE VOICES -->
 
 <h3>A Conversation in Three Voices</h3>
@@ -887,6 +883,7 @@ In this way, <em>The Gods We Inherit</em> brings Ong’s concept of the construc
 <p>
 My intention is not to provide definitive answers. Instead, I invite readers to consider what they have inherited, what they might reject, and what they have the freedom to create.
 </p>
+
 
 <!-- WORKS CITED -->
 
@@ -964,36 +961,13 @@ The scripture passages appearing in the interactive poem are poetic paraphrases 
 
 </div>
 
-<!-- ABOUT THE POET -->
 
-<h3>About the Poet</h3>
-
-<img
-  src="Victor1.jpg"
-  alt="Portrait of poet Victor Lee Walker"
-  class="author-photo"
->
-
-<div class="photo-caption">
-Victor Lee Walker
-</div>
-
-<p>
-Victor Lee Walker is a Black, queer, and disabled poet, writer, and community advocate. Born and raised in Detroit, Michigan, he currently resides in the Bronx, New York. He holds a BA in Africana Studies from Lehman College, where he is pursuing an MA in English with a concentration in Creative Writing (Poetry).
-</p>
-
-<p>
-As a stroke survivor living with end-stage kidney disease, Victor undergoes hemodialysis while awaiting a kidney transplant. He explores this experience and the intersection of race, healthcare, and mortality in his article, “<a href="https://michiganchronicle.com/a-ritual-of-borrowed-time-what-it-means-to-wait-for-a-kidney-while-black-in-america/" target="_blank" rel="noopener noreferrer">A Ritual of Borrowed Time: What It Means to Wait for a Kidney While Black in America</a>,” published in the <em>Michigan Chronicle</em> in 2025.
-</p>
-
-<p>
-His identities and lived experiences inform his creative work, particularly his exploration of ancestry, religion, and liberation.
-</p>
+<!-- AUTHOR LINK AND PAGE NAVIGATION -->
 
 <div class="page-navigation">
 
 <p class="author-website">
-<a href="https://www.victorleewalker.com" target="_blank" rel="noopener noreferrer">
+<a href="about-the-poet.html">
 Learn more about Victor Lee Walker
 </a>
 </p>
@@ -1008,10 +982,12 @@ Return to the Poem
 
 </main>
 
+
 <!-- AUDIO ELEMENTS -->
 
 <audio id="audio-a" preload="none" loop></audio>
 <audio id="audio-b" preload="none" loop></audio>
+
 
 <!-- INTERACTIVE JAVASCRIPT -->
 
@@ -1085,6 +1061,7 @@ const navButtons = document.querySelectorAll(
 
 const targetVolume = () => Number(volume.value) / 100;
 
+
 // UPDATE RELIGIOUS TEXT, SONG, AND SCRIPTURE
 
 function refresh() {
@@ -1098,6 +1075,7 @@ function refresh() {
   document.getElementById('scripture').innerHTML = o.scripture;
 
 }
+
 
 // PLAY SELECTED MUSIC
 
@@ -1171,6 +1149,7 @@ function playSelected() {
 
 }
 
+
 // START MUSIC
 
 function startMusic() {
@@ -1183,6 +1162,7 @@ function startMusic() {
 
 }
 
+
 // PAUSE MUSIC
 
 function pauseMusic() {
@@ -1192,6 +1172,7 @@ function pauseMusic() {
   audios.forEach(audio => audio.pause());
 
 }
+
 
 // RESUME MUSIC
 
@@ -1240,11 +1221,12 @@ function resumeMusic() {
 
 }
 
+
 // PAGE NAVIGATION
 
 function showPage(page, restoreReadingPosition = false) {
 
-  if (!pages[page]) return;
+  if (!Object.prototype.hasOwnProperty.call(pages, page)) return;
 
   if (page === currentPage) {
 
@@ -1271,6 +1253,10 @@ function showPage(page, restoreReadingPosition = false) {
   pages[page].classList.remove('hidden');
 
   currentPage = page;
+
+  // UPDATE THE PAGE ADDRESS FOR DIRECT NAVIGATION
+
+  history.replaceState(null, '', '#' + page);
 
   navButtons.forEach(button => {
 
@@ -1334,6 +1320,7 @@ function showPage(page, restoreReadingPosition = false) {
 
 }
 
+
 // TOP NAVIGATION BUTTONS
 
 navButtons.forEach(button => {
@@ -1345,6 +1332,7 @@ navButtons.forEach(button => {
   });
 
 });
+
 
 // WORD SELECTIONS
 
@@ -1364,6 +1352,7 @@ document.querySelectorAll('[data-cycle]').forEach(el => {
 
 });
 
+
 // RELIGIOUS TEXT, SCRIPTURE, AND MUSIC
 
 document.getElementById('religion').addEventListener('click', () => {
@@ -1376,6 +1365,7 @@ document.getElementById('religion').addEventListener('click', () => {
 
 });
 
+
 // BEGIN READING
 
 document.getElementById('begin').addEventListener('click', () => {
@@ -1383,6 +1373,7 @@ document.getElementById('begin').addEventListener('click', () => {
   showPage('reading');
 
 });
+
 
 // MUSIC CONTROL
 
@@ -1420,6 +1411,7 @@ sound.addEventListener('click', () => {
 
 });
 
+
 // VOLUME CONTROL
 
 volume.addEventListener('input', () => {
@@ -1428,13 +1420,17 @@ volume.addEventListener('input', () => {
 
 });
 
+
 // START OVER
 
 document.getElementById('restart').addEventListener('click', () => {
 
+  history.replaceState(null, '', '#landing');
+
   location.reload();
 
 });
+
 
 // OPEN BEHIND THE PROJECT PAGE
 
@@ -1444,6 +1440,7 @@ document.getElementById('open-about').addEventListener('click', () => {
 
 });
 
+
 // RETURN TO THE POEM WITHOUT RESETTING SELECTIONS
 
 document.getElementById('return-to-poem').addEventListener('click', () => {
@@ -1452,9 +1449,31 @@ document.getElementById('return-to-poem').addEventListener('click', () => {
 
 });
 
+
+// SUPPORT DIRECT LINKS FROM THE AUTHOR PAGE
+
+function openLinkedPage() {
+
+  const requestedPage = window.location.hash.slice(1);
+
+  if (
+    Object.prototype.hasOwnProperty.call(pages, requestedPage)
+  ) {
+
+    showPage(requestedPage);
+
+  }
+
+}
+
+window.addEventListener('hashchange', openLinkedPage);
+
+
 // INITIALIZE
 
 refresh();
+
+openLinkedPage();
 
 })();
 
