@@ -5,7 +5,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Gods We Inherit — Victor Lee Walker</title>
-
 <style>
 :root {
   color-scheme: light;
@@ -15,9 +14,7 @@
   --accent: #5c4939;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -378,36 +375,10 @@ footer {
 <!-- TOP NAVIGATION -->
 
 <nav class="top-navigation" aria-label="Project navigation">
-
-<button
-  id="nav-landing"
-  data-page="landing"
-  class="active"
-  aria-current="page"
->
-Introduction
-</button>
-
-<button
-  id="nav-reading"
-  data-page="reading"
->
-Interactive Poem
-</button>
-
-<button
-  id="nav-about"
-  data-page="about"
->
-Behind the Project
-</button>
-
-<button
-  onclick="window.location.href='about-the-poet.html'"
->
-About the Poet
-</button>
-
+<button id="nav-landing" data-page="landing" class="active" aria-current="page">Introduction</button>
+<button id="nav-reading" data-page="reading">Interactive Poem</button>
+<button id="nav-about" data-page="about">Behind the Project</button>
+<button onclick="window.location.href='about-the-poet.html'">About the Poet</button>
 </nav>
 
 <!-- LANDING PAGE -->
@@ -421,18 +392,13 @@ About the Poet
 <p class="byline">by Victor Lee Walker</p>
 
 <figure class="project-image">
-
-<img
-  src="landing.jpeg"
-  alt="A historical painting of the interior of a Gothic church at night, with vaulted arches and illuminated architectural details."
->
+<img src="landing.jpeg" alt="A historical painting of the interior of a Gothic church at night, with vaulted arches and illuminated architectural details.">
 
 <figcaption class="image-attribution">
 <em>The Interior of a Gothic Church by Night</em> (1636), Pieter Neefs the Elder.
 <a href="https://commons.wikimedia.org/wiki/File:Pieter_Neefs_I_-_The_Interior_of_a_Gothic_Church_by_Night.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
 Public Domain.
 </figcaption>
-
 </figure>
 
 <p class="intro">
@@ -475,9 +441,7 @@ Click “Begin Reading” to enter the poem. As you read, click or tap the under
 </strong>
 </p>
 
-<button class="primary" id="begin">
-Begin Reading
-</button>
+<button class="primary" id="begin">Begin Reading</button>
 
 </section>
 
@@ -490,7 +454,7 @@ The Gods We <button class="change" data-cycle="Inherit|Question|Reject|Create">I
 </h2>
 
 <p class="poem-subtitle">
-After <em>Martyr!</em> by Kaveh Akbar
+For Cyrus Shams, after <em>Martyr!</em> by Kaveh Akbar
 </p>
 
 <p class="poem-subtitle" style="margin-top:-.9em">
@@ -502,24 +466,13 @@ Published <time datetime="2026-12-08">December 8, 2026</time>
 </p>
 
 <div class="toolbar">
-
-<button id="sound" aria-pressed="false">
-Music: off
-</button>
+<button id="sound" aria-pressed="false">Music: off</button>
 
 <label for="volume">Volume</label>
 
-<input
-  id="volume"
-  type="range"
-  min="0"
-  max="100"
-  value="24"
-  aria-label="Music volume"
->
+<input id="volume" type="range" min="0" max="100" value="24" aria-label="Music volume">
 
 <button id="restart">Start over</button>
-
 </div>
 
 <p class="hint">
@@ -527,11 +480,7 @@ Click or tap any underlined word to change it. The sacred text also changes the 
 </p>
 
 <figure class="project-image">
-
-<img
-  src="poem.jpg"
-  alt="A cup of tea beside an open book and flowers, photographed by Feyza Daştan."
->
+<img src="poem.jpg" alt="A cup of tea beside an open book and flowers, photographed by Feyza Daştan.">
 
 <figcaption class="image-attribution">
 <em>Close-up of a Cup of Coffee near the Books</em> (2022), photograph by Feyza Daştan.
@@ -539,7 +488,6 @@ Click or tap any underlined word to change it. The sacred text also changes the 
 Free to use under the
 <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>.
 </figcaption>
-
 </figure>
 
 <div class="poem">
@@ -760,7 +708,6 @@ Behind the Project: Creating an Audience
 </button>
 
 </div>
-
 </section>
 
 <!-- BEHIND THE PROJECT PAGE -->
@@ -773,16 +720,10 @@ Behind the Project: Creating an Audience
 Behind the Project: Creating an Audience
 </h1>
 
-<p class="essay-subtitle">
-A Critical Essay
-</p>
+<p class="essay-subtitle">A Critical Essay</p>
 
 <figure class="project-image">
-
-<img
-  src="btp.jpeg"
-  alt="An open notebook with handwritten notes and a pen."
->
+<img src="btp.jpeg" alt="An open notebook with handwritten notes and a pen.">
 
 <figcaption class="image-attribution">
 <em>Open Notebook with Handwritten Notes and Pen</em>, photograph by Max Grakov.
@@ -790,7 +731,6 @@ A Critical Essay
 Free to use under the
 <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>.
 </figcaption>
-
 </figure>
 
 <p>
@@ -995,17 +935,11 @@ The scripture passages appearing in the interactive poem are poetic paraphrases 
 
 <div class="page-navigation">
 
-<button
-  class="primary"
-  onclick="window.location.href='about-the-poet.html'"
->
+<button class="primary" onclick="window.location.href='about-the-poet.html'">
 About the Poet
 </button>
 
-<button
-  class="primary"
-  id="return-to-poem"
->
+<button class="primary" id="return-to-poem">
 Return to the Poem
 </button>
 
@@ -1021,20 +955,9 @@ Return to the Poem
 
 <!-- AUDIO ELEMENTS -->
 
-<audio
-  id="audio-a"
-  src="bible.mp3"
-  preload="auto"
-  loop
-  playsinline
-></audio>
+<audio id="audio-a" src="bible.mp3" preload="auto" loop playsinline></audio>
 
-<audio
-  id="audio-b"
-  preload="auto"
-  loop
-  playsinline
-></audio>
+<audio id="audio-b" preload="auto" loop playsinline></audio>
 
 <script>
 (function () {
