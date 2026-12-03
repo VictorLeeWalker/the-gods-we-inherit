@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Gods We Inherit — Victor Lee Walker</title>
+
 <style>
 :root {
   color-scheme: light;
@@ -14,7 +15,9 @@
   --accent: #5c4939;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -303,6 +306,33 @@ a:focus-visible {
   text-underline-offset: 3px;
 }
 
+/* FLOATING BOOK COVER */
+
+.book-cover {
+  float: right;
+  width: 180px;
+  max-width: 38%;
+  margin: 5px 0 16px 22px;
+}
+
+.book-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.book-cover figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 8px;
+}
+
+.essay-opening {
+  display: flow-root;
+}
+
 .works-cited {
   margin-top: 38px;
   margin-bottom: 38px;
@@ -359,6 +389,16 @@ footer {
   .top-navigation button {
     font-size: 12px;
   }
+
+  .book-cover {
+    width: 120px;
+    max-width: 38%;
+    margin: 5px 0 12px 15px;
+  }
+
+  .book-cover figcaption {
+    font-size: 11px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -375,10 +415,23 @@ footer {
 <!-- TOP NAVIGATION -->
 
 <nav class="top-navigation" aria-label="Project navigation">
-<button id="nav-landing" data-page="landing" class="active" aria-current="page">Introduction</button>
-<button id="nav-reading" data-page="reading">Interactive Poem</button>
-<button id="nav-about" data-page="about">Behind the Project</button>
-<button onclick="window.location.href='about-the-poet.html'">About the Poet</button>
+
+<button id="nav-landing" data-page="landing" class="active" aria-current="page">
+Introduction
+</button>
+
+<button id="nav-reading" data-page="reading">
+Interactive Poem
+</button>
+
+<button id="nav-about" data-page="about">
+Behind the Project
+</button>
+
+<button onclick="window.location.href='about-the-poet.html'">
+About the Poet
+</button>
+
 </nav>
 
 <!-- LANDING PAGE -->
@@ -392,13 +445,18 @@ footer {
 <p class="byline">by Victor Lee Walker</p>
 
 <figure class="project-image">
-<img src="landing.jpeg" alt="A historical painting of the interior of a Gothic church at night, with vaulted arches and illuminated architectural details.">
+
+<img
+  src="landing.jpeg"
+  alt="A historical painting of the interior of a Gothic church at night, with vaulted arches and illuminated architectural details."
+>
 
 <figcaption class="image-attribution">
 <em>The Interior of a Gothic Church by Night</em> (1636), Pieter Neefs the Elder.
 <a href="https://commons.wikimedia.org/wiki/File:Pieter_Neefs_I_-_The_Interior_of_a_Gothic_Church_by_Night.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
 Public Domain.
 </figcaption>
+
 </figure>
 
 <p class="intro">
@@ -441,7 +499,9 @@ Click “Begin Reading” to enter the poem. As you read, click or tap the under
 </strong>
 </p>
 
-<button class="primary" id="begin">Begin Reading</button>
+<button class="primary" id="begin">
+Begin Reading
+</button>
 
 </section>
 
@@ -466,13 +526,24 @@ Published <time datetime="2026-12-08">December 8, 2026</time>
 </p>
 
 <div class="toolbar">
-<button id="sound" aria-pressed="false">Music: off</button>
+
+<button id="sound" aria-pressed="false">
+Music: off
+</button>
 
 <label for="volume">Volume</label>
 
-<input id="volume" type="range" min="0" max="100" value="24" aria-label="Music volume">
+<input
+  id="volume"
+  type="range"
+  min="0"
+  max="100"
+  value="24"
+  aria-label="Music volume"
+>
 
 <button id="restart">Start over</button>
+
 </div>
 
 <p class="hint">
@@ -480,7 +551,11 @@ Click or tap any underlined word to change it. The sacred text also changes the 
 </p>
 
 <figure class="project-image">
-<img src="poem.jpg" alt="A cup of tea beside an open book and flowers, photographed by Feyza Daştan.">
+
+<img
+  src="poem.jpg"
+  alt="A cup of tea beside an open book and flowers, photographed by Feyza Daştan."
+>
 
 <figcaption class="image-attribution">
 <em>Close-up of a Cup of Coffee near the Books</em> (2022), photograph by Feyza Daştan.
@@ -488,6 +563,7 @@ Click or tap any underlined word to change it. The sacred text also changes the 
 Free to use under the
 <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>.
 </figcaption>
+
 </figure>
 
 <div class="poem">
@@ -708,6 +784,7 @@ Behind the Project: Creating an Audience
 </button>
 
 </div>
+
 </section>
 
 <!-- BEHIND THE PROJECT PAGE -->
@@ -720,10 +797,16 @@ Behind the Project: Creating an Audience
 Behind the Project: Creating an Audience
 </h1>
 
-<p class="essay-subtitle">A Critical Essay</p>
+<p class="essay-subtitle">
+A Critical Essay
+</p>
 
 <figure class="project-image">
-<img src="btp.jpeg" alt="An open notebook with handwritten notes and a pen.">
+
+<img
+  src="btp.jpeg"
+  alt="An open notebook with handwritten notes and a pen."
+>
 
 <figcaption class="image-attribution">
 <em>Open Notebook with Handwritten Notes and Pen</em>, photograph by Max Grakov.
@@ -731,6 +814,25 @@ Behind the Project: Creating an Audience
 Free to use under the
 <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>.
 </figcaption>
+
+</figure>
+
+<!-- BOOK COVER WITH WRAPPING BODY TEXT -->
+
+<div class="essay-opening">
+
+<figure class="book-cover">
+
+<img
+  src="akbar.jpg"
+  alt="Book cover of Martyr! by Kaveh Akbar"
+>
+
+<figcaption>
+<em>Martyr!</em> (2024)<br>
+Kaveh Akbar
+</figcaption>
+
 </figure>
 
 <p>
@@ -740,6 +842,8 @@ Free to use under the
 <p>
 I was introduced to the creative possibilities of interactive hypermedia literature when Professor Maeve Adams, also of Lehman College, visited my class and presented <em><a href="https://goingdownswinging.org.au/archives/how-to-haunt/" target="_blank" rel="noopener noreferrer">How to Haunt</a></em>, an interactive poem written by Rae White. Her presentation inspired me to explore the possibilities of an interactive literary experience in which readers could influence its language and participate in the construction of meaning.
 </p>
+
+</div>
 
 <h3>From Twine to Hypermedia</h3>
 
@@ -935,7 +1039,10 @@ The scripture passages appearing in the interactive poem are poetic paraphrases 
 
 <div class="page-navigation">
 
-<button class="primary" onclick="window.location.href='about-the-poet.html'">
+<button
+  class="primary"
+  onclick="window.location.href='about-the-poet.html'"
+>
 About the Poet
 </button>
 
@@ -955,9 +1062,20 @@ Return to the Poem
 
 <!-- AUDIO ELEMENTS -->
 
-<audio id="audio-a" src="bible.mp3" preload="auto" loop playsinline></audio>
+<audio
+  id="audio-a"
+  src="bible.mp3"
+  preload="auto"
+  loop
+  playsinline
+></audio>
 
-<audio id="audio-b" preload="auto" loop playsinline></audio>
+<audio
+  id="audio-b"
+  preload="auto"
+  loop
+  playsinline
+></audio>
 
 <script>
 (function () {
