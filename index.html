@@ -319,6 +319,13 @@ a:focus-visible {
   border-top: 1px solid #d8d0c6;
 }
 
+#about .page-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 .author-website {
   margin-top: 30px;
   font-style: italic;
@@ -963,18 +970,21 @@ The scripture passages appearing in the interactive poem are poetic paraphrases 
 
 </div>
 
+<!-- BEHIND THE PROJECT BUTTONS -->
+
 <div class="page-navigation">
 
-<p class="author-website">
 <button
   class="primary"
   onclick="window.location.href='about-the-poet.html'"
 >
 About the Poet
 </button>
-</p>
 
-<button class="primary" id="return-to-poem">
+<button
+  class="primary"
+  id="return-to-poem"
+>
 Return to the Poem
 </button>
 
