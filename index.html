@@ -503,8 +503,8 @@ Published <time datetime="2026-12-08">December 8, 2026</time>
 
 <div class="toolbar">
 
-<button id="sound" aria-pressed="true">
-Music: on
+<button id="sound" aria-pressed="false">
+Music: off
 </button>
 
 <label for="volume">Volume</label>
@@ -1021,20 +1021,31 @@ Return to the Poem
 
 <!-- AUDIO ELEMENTS -->
 
-<audio id="audio-a" preload="none" loop></audio>
-<audio id="audio-b" preload="none" loop></audio>
+<audio
+  id="audio-a"
+  src="bible.mp3"
+  preload="auto"
+  loop
+  playsinline
+></audio>
+
+<audio
+  id="audio-b"
+  preload="auto"
+  loop
+  playsinline
+></audio>
 
 <script>
 (function () {
 
-  const base =
-    "https://raw.githubusercontent.com/VictorLeeWalker/the-gods-we-inherit/main/";
+  const base = new URL("./", window.location.href);
 
   const options = [
     {
       book: "Bible",
       song: "His Eye Is on the Sparrow,",
-      src: base + "bible.mp3",
+      src: new URL("bible.mp3", base).href,
       scripture:
         "Turn to Leviticus 18:22.<br>" +
         "Thou shalt not lie<br>" +
@@ -1044,7 +1055,7 @@ Return to the Poem
     {
       book: "Quran",
       song: "Tala’ al-Badru ‘Alayna,",
-      src: base + "quran.mp3",
+      src: new URL("quran.mp3", base).href,
       scripture:
         "Turn to Al-A'raf 7:81.<br>" +
         "You approach men<br>" +
@@ -1054,7 +1065,7 @@ Return to the Poem
     {
       book: "Torah",
       song: "Hatikvah,",
-      src: base + "torah.mp3",
+      src: new URL("torah.mp3", base).href,
       scripture:
         "Turn to Leviticus 20:13.<br>" +
         "If a man lies<br>" +
@@ -1064,7 +1075,7 @@ Return to the Poem
     {
       book: "Bhagavad Gita",
       song: "Raghupati Raghava Raja Ram,",
-      src: base + "gita.mp3",
+      src: new URL("gita.mp3", base).href,
       scripture:
         "Turn to Chapter 16, verse 21.<br>" +
         "Desire, anger, and greed<br>" +
@@ -1101,7 +1112,8 @@ Return to the Poem
 
   let religion = 0;
   let enabled = true;
-  let started = false;
+  let playing = false;
+  let pending = false;
   let active = 0;
   let fadeToken = 0;
   let readingPosition = 0;
@@ -1109,6 +1121,25 @@ Return to the Poem
 
   function getVolume() {
     return Number(volume.value) / 100;
+  }
+
+  audio[0].volume = getVolume();
+  audio[1].volume = getVolume();
+
+  function updateSoundButton(state) {
+    if (state === "playing") {
+      sound.textContent = "Music: on";
+      sound.setAttribute("aria-pressed", "true");
+    } else if (state === "loading") {
+      sound.textContent = "Music: loading...";
+      sound.setAttribute("aria-pressed", "false");
+    } else if (state === "blocked") {
+      sound.textContent = "Tap to enable music";
+      sound.setAttribute("aria-pressed", "false");
+    } else {
+      sound.textContent = "Music: off";
+      sound.setAttribute("aria-pressed", "false");
+    }
   }
 
   function refresh() {
@@ -1125,6 +1156,28 @@ Return to the Poem
     audio.forEach(function (track) {
       track.pause();
     });
+
+    playing = false;
+    pending = false;
+
+    updateSoundButton("off");
+  }
+
+  function handlePlaybackFailure(token, error) {
+    if (token !== fadeToken) {
+      return;
+    }
+
+    audio.forEach(function (track) {
+      track.pause();
+    });
+
+    playing = false;
+    pending = false;
+
+    updateSoundButton("blocked");
+
+    console.warn("Music playback could not start:", error);
   }
 
   async function playSelected() {
@@ -1135,36 +1188,76 @@ Return to the Poem
     const selected = options[religion];
     const token = ++fadeToken;
     const previous = audio[active];
+    const other = audio[1 - active];
 
-    if (previous.src === selected.src) {
+    other.pause();
+
+    const alreadyPlaying =
+      playing && !previous.paused;
+
+    pending = true;
+
+    if (!alreadyPlaying) {
+      updateSoundButton("loading");
+    }
+
+    /*
+      Initial playback begins immediately at the
+      selected volume, without a fade from silence.
+    */
+
+    if (!alreadyPlaying || previous.src === selected.src) {
+
+      if (previous.src !== selected.src) {
+        previous.src = selected.src;
+      }
+
       previous.volume = getVolume();
 
       try {
         await previous.play();
-        started = true;
+
+        if (token !== fadeToken) {
+          return;
+        }
+
+        playing = true;
+        pending = false;
+
+        updateSoundButton("playing");
+
       } catch (error) {
-        console.log("Audio playback awaits interaction.");
+        handlePlaybackFailure(token, error);
       }
 
       return;
     }
 
+    /*
+      Crossfade only when changing from one
+      actively playing musical selection to another.
+    */
+
     const nextIndex = 1 - active;
     const next = audio[nextIndex];
 
     next.pause();
-    next.src = selected.src;
+
+    if (next.src !== selected.src) {
+      next.src = selected.src;
+    }
+
+    next.currentTime = 0;
     next.volume = 0;
 
     try {
       await next.play();
     } catch (error) {
-      console.log("Audio playback awaits interaction.");
+      handlePlaybackFailure(token, error);
       return;
     }
 
     if (token !== fadeToken) {
-      next.pause();
       return;
     }
 
@@ -1173,7 +1266,10 @@ Return to the Poem
     const start = performance.now();
 
     active = nextIndex;
-    started = true;
+    playing = true;
+    pending = false;
+
+    updateSoundButton("playing");
 
     function fade(now) {
       if (token !== fadeToken) {
@@ -1205,7 +1301,12 @@ Return to the Poem
   }
 
   function startMusic() {
-    if (enabled && currentPage === "reading") {
+    if (
+      enabled &&
+      currentPage === "reading" &&
+      !playing &&
+      !pending
+    ) {
       playSelected();
     }
   }
@@ -1250,6 +1351,17 @@ Return to the Poem
 
     currentPage = page;
 
+    /*
+      Initiate playback directly during the
+      reader's navigation click.
+    */
+
+    if (page === "reading") {
+      resumeMusic();
+    } else {
+      pauseMusic();
+    }
+
     updateNavigation(page);
 
     history.replaceState(null, "", "#" + page);
@@ -1260,10 +1372,7 @@ Return to the Poem
       } else {
         window.scrollTo(0, 0);
       }
-
-      resumeMusic();
     } else {
-      pauseMusic();
       window.scrollTo(0, 0);
     }
 
@@ -1284,9 +1393,7 @@ Return to the Poem
         index = (index + 1) % words.length;
         element.textContent = words[index];
 
-        if (!started) {
-          startMusic();
-        }
+        startMusic();
       });
     }
   );
@@ -1302,22 +1409,15 @@ Return to the Poem
   });
 
   sound.addEventListener("click", function () {
-    enabled = !enabled;
 
-    sound.textContent = enabled
-      ? "Music: on"
-      : "Music: off";
-
-    sound.setAttribute(
-      "aria-pressed",
-      String(enabled)
-    );
-
-    if (enabled) {
-      resumeMusic();
-    } else {
+    if (playing || pending) {
+      enabled = false;
       pauseMusic();
+    } else {
+      enabled = true;
+      playSelected();
     }
+
   });
 
   volume.addEventListener("input", function () {
@@ -1379,6 +1479,8 @@ Return to the Poem
     "hashchange",
     openLinkedPage
   );
+
+  window.addEventListener("pagehide", pauseMusic);
 
   refresh();
   openLinkedPage();
