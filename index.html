@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -305,8 +304,6 @@ a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-
-/* FLOATING BOOK COVER */
 
 .book-cover {
   float: right;
@@ -817,8 +814,6 @@ Free to use under the
 
 </figure>
 
-<!-- BOOK COVER WITH WRAPPING BODY TEXT -->
-
 <div class="essay-opening">
 
 <figure class="book-cover">
@@ -1060,18 +1055,11 @@ Return to the Poem
 
 </main>
 
-<!-- AUDIO ELEMENTS -->
+<!-- SINGLE AUDIO PLAYER -->
 
 <audio
-  id="audio-a"
+  id="music-player"
   src="bible.mp3"
-  preload="auto"
-  loop
-  playsinline
-></audio>
-
-<audio
-  id="audio-b"
   preload="auto"
   loop
   playsinline
@@ -1079,6 +1067,8 @@ Return to the Poem
 
 <script>
 (function () {
+
+  "use strict";
 
   const base = new URL("./", window.location.href);
 
@@ -1146,17 +1136,14 @@ Return to the Poem
   const volume =
     document.getElementById("volume");
 
-  const audio = [
-    document.getElementById("audio-a"),
-    document.getElementById("audio-b")
-  ];
+  const audio =
+    document.getElementById("music-player");
 
   let religion = 0;
   let enabled = true;
   let playing = false;
   let pending = false;
-  let active = 0;
-  let fadeToken = 0;
+  let playbackToken = 0;
   let readingPosition = 0;
   let currentPage = "landing";
 
@@ -1164,243 +1151,250 @@ Return to the Poem
     return Number(volume.value) / 100;
   }
 
-  audio[0].volume = getVolume();
-  audio[1].volume = getVolume();
+  audio.volume = getVolume();
 
   function updateSoundButton(state) {
+
     if (state === "playing") {
+
       sound.textContent = "Music: on";
       sound.setAttribute("aria-pressed", "true");
+
     } else if (state === "loading") {
+
       sound.textContent = "Music: loading...";
       sound.setAttribute("aria-pressed", "false");
+
     } else if (state === "blocked") {
+
       sound.textContent = "Tap to enable music";
       sound.setAttribute("aria-pressed", "false");
+
+    } else if (state === "error") {
+
+      sound.textContent = "Music unavailable — retry";
+      sound.setAttribute("aria-pressed", "false");
+
     } else {
+
       sound.textContent = "Music: off";
       sound.setAttribute("aria-pressed", "false");
+
     }
   }
 
   function refresh() {
+
     const selected = options[religion];
 
     religionButton.textContent = selected.book;
     songTitle.textContent = selected.song;
     scripture.innerHTML = selected.scripture;
+
   }
 
   function pauseMusic() {
-    fadeToken++;
 
-    audio.forEach(function (track) {
-      track.pause();
-    });
+    playbackToken++;
+
+    audio.pause();
 
     playing = false;
     pending = false;
 
     updateSoundButton("off");
+
   }
 
-  function handlePlaybackFailure(token, error) {
-    if (token !== fadeToken) {
-      return;
-    }
+  /*
+    IMMEDIATE MUSIC SWITCHING
 
-    audio.forEach(function (track) {
-      track.pause();
-    });
+    One audio player is used for all four songs.
+    The previous song stops immediately.
+    The selected song begins from the beginning.
+    No crossfade or overlapping audio is used.
+  */
 
-    playing = false;
-    pending = false;
+  function playSelected(restartTrack = false) {
 
-    updateSoundButton("blocked");
-
-    console.warn("Music playback could not start:", error);
-  }
-
-  async function playSelected() {
     if (!enabled || currentPage !== "reading") {
       return;
     }
 
     const selected = options[religion];
-    const token = ++fadeToken;
-    const previous = audio[active];
-    const other = audio[1 - active];
+    const token = ++playbackToken;
 
-    other.pause();
+    const changingTrack =
+      audio.src !== selected.src;
 
-    const alreadyPlaying =
-      playing && !previous.paused;
+    if (changingTrack || restartTrack || audio.error) {
 
+      audio.pause();
+
+      audio.src = selected.src;
+
+      audio.load();
+
+    }
+
+    audio.loop = true;
+    audio.volume = getVolume();
+
+    playing = false;
     pending = true;
 
-    if (!alreadyPlaying) {
-      updateSoundButton("loading");
-    }
+    updateSoundButton("loading");
 
-    /*
-      Initial playback begins immediately at the
-      selected volume, without a fade from silence.
-    */
+    function playbackSucceeded() {
 
-    if (!alreadyPlaying || previous.src === selected.src) {
-
-      if (previous.src !== selected.src) {
-        previous.src = selected.src;
-      }
-
-      previous.volume = getVolume();
-
-      try {
-        await previous.play();
-
-        if (token !== fadeToken) {
-          return;
-        }
-
-        playing = true;
-        pending = false;
-
-        updateSoundButton("playing");
-
-      } catch (error) {
-        handlePlaybackFailure(token, error);
-      }
-
-      return;
-    }
-
-    /*
-      Crossfade only when changing from one
-      actively playing musical selection to another.
-    */
-
-    const nextIndex = 1 - active;
-    const next = audio[nextIndex];
-
-    next.pause();
-
-    if (next.src !== selected.src) {
-      next.src = selected.src;
-    }
-
-    next.currentTime = 0;
-    next.volume = 0;
-
-    try {
-      await next.play();
-    } catch (error) {
-      handlePlaybackFailure(token, error);
-      return;
-    }
-
-    if (token !== fadeToken) {
-      return;
-    }
-
-    const initialVolume = previous.volume;
-    const duration = 700;
-    const start = performance.now();
-
-    active = nextIndex;
-    playing = true;
-    pending = false;
-
-    updateSoundButton("playing");
-
-    function fade(now) {
-      if (token !== fadeToken) {
+      if (token !== playbackToken) {
         return;
       }
 
-      const progress = Math.min(
-        (now - start) / duration,
-        1
-      );
-
-      previous.volume = Math.max(
-        0,
-        initialVolume * (1 - progress)
-      );
-
-      next.volume = getVolume() * progress;
-
-      if (progress < 1) {
-        requestAnimationFrame(fade);
-      } else {
-        previous.pause();
-        previous.volume = 0;
-        next.volume = getVolume();
+      if (!enabled || currentPage !== "reading") {
+        audio.pause();
+        return;
       }
+
+      playing = true;
+      pending = false;
+
+      updateSoundButton("playing");
+
     }
 
-    requestAnimationFrame(fade);
+    function playbackFailed(error) {
+
+      if (token !== playbackToken) {
+        return;
+      }
+
+      audio.pause();
+
+      playing = false;
+      pending = false;
+
+      if (error && error.name === "NotAllowedError") {
+
+        updateSoundButton("blocked");
+
+      } else {
+
+        updateSoundButton("error");
+
+      }
+
+      console.warn(
+        "Music playback could not start:",
+        error
+      );
+
+    }
+
+    try {
+
+      const playback = audio.play();
+
+      if (playback && typeof playback.then === "function") {
+
+        playback
+          .then(playbackSucceeded)
+          .catch(playbackFailed);
+
+      } else {
+
+        playbackSucceeded();
+
+      }
+
+    } catch (error) {
+
+      playbackFailed(error);
+
+    }
+
   }
 
   function startMusic() {
+
     if (
       enabled &&
       currentPage === "reading" &&
       !playing &&
       !pending
     ) {
+
       playSelected();
+
     }
+
   }
 
   function resumeMusic() {
+
     if (enabled && currentPage === "reading") {
+
       playSelected();
+
     }
+
   }
 
   function updateNavigation(page) {
+
     document.querySelectorAll("[data-page]").forEach(
       function (button) {
+
         const selected = button.dataset.page === page;
 
         button.classList.toggle("active", selected);
 
         if (selected) {
+
           button.setAttribute("aria-current", "page");
+
         } else {
+
           button.removeAttribute("aria-current");
+
         }
+
       }
     );
+
   }
 
   function showPage(page, restoreReadingPosition = false) {
+
     if (!sections[page]) {
       page = "landing";
     }
 
     if (currentPage === "reading" && page !== "reading") {
+
       readingPosition = window.scrollY;
+
     }
 
     Object.keys(sections).forEach(function (name) {
+
       sections[name].classList.toggle(
         "hidden",
         name !== page
       );
+
     });
 
     currentPage = page;
 
-    /*
-      Initiate playback directly during the
-      reader's navigation click.
-    */
-
     if (page === "reading") {
+
       resumeMusic();
+
     } else {
+
       pauseMusic();
+
     }
 
     updateNavigation(page);
@@ -1408,112 +1402,194 @@ Return to the Poem
     history.replaceState(null, "", "#" + page);
 
     if (page === "reading") {
+
       if (restoreReadingPosition) {
+
         window.scrollTo(0, readingPosition);
+
       } else {
+
         window.scrollTo(0, 0);
+
       }
+
     } else {
+
       window.scrollTo(0, 0);
+
     }
 
     if (page === "about") {
+
       document.getElementById("about-heading").focus({
         preventScroll: true
       });
+
     }
+
   }
 
   document.querySelectorAll("[data-cycle]").forEach(
     function (element) {
 
       const words = element.dataset.cycle.split("|");
+
       let index = 0;
 
       element.addEventListener("click", function () {
+
         index = (index + 1) % words.length;
+
         element.textContent = words[index];
 
         startMusic();
+
       });
+
     }
   );
 
+  /*
+    RELIGIOUS TEXT SELECTION
+
+    Stop the previous audio immediately.
+    Update the religious text, song title and scripture.
+    Begin the corresponding song from the beginning.
+  */
+
   religionButton.addEventListener("click", function () {
+
+    playbackToken++;
+
+    audio.pause();
+
+    playing = false;
+    pending = false;
+
     religion = (religion + 1) % options.length;
 
     refresh();
 
     if (enabled) {
-      playSelected();
+
+      playSelected(true);
+
+    } else {
+
+      audio.src = options[religion].src;
+
+      audio.load();
+
+      updateSoundButton("off");
+
     }
+
   });
 
   sound.addEventListener("click", function () {
 
     if (playing || pending) {
+
       enabled = false;
+
       pauseMusic();
+
     } else {
+
       enabled = true;
+
       playSelected();
+
     }
 
   });
 
   volume.addEventListener("input", function () {
-    audio[active].volume = getVolume();
+
+    audio.volume = getVolume();
+
+  });
+
+  audio.addEventListener("error", function () {
+
+    if (
+      enabled &&
+      currentPage === "reading" &&
+      audio.error
+    ) {
+
+      playing = false;
+      pending = false;
+
+      updateSoundButton("error");
+
+    }
+
   });
 
   document.querySelectorAll("[data-page]").forEach(
     function (button) {
 
       button.addEventListener("click", function () {
+
         showPage(
           button.dataset.page,
           button.dataset.page === "reading"
         );
+
       });
+
     }
   );
 
   document.getElementById("begin").addEventListener(
     "click",
     function () {
+
       showPage("reading");
+
     }
   );
 
   document.getElementById("open-about").addEventListener(
     "click",
     function () {
+
       showPage("about");
+
     }
   );
 
   document.getElementById("return-to-poem").addEventListener(
     "click",
     function () {
+
       showPage("reading", true);
+
     }
   );
 
   document.getElementById("restart").addEventListener(
     "click",
     function () {
+
       pauseMusic();
 
       window.location.hash = "landing";
+
       window.location.reload();
+
     }
   );
 
   function openLinkedPage() {
+
     const page = window.location.hash.slice(1);
 
     showPage(
       sections[page] ? page : "landing"
     );
+
   }
 
   window.addEventListener(
@@ -1524,6 +1600,7 @@ Return to the Poem
   window.addEventListener("pagehide", pauseMusic);
 
   refresh();
+
   openLinkedPage();
 
 })();
